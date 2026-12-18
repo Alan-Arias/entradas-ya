@@ -16,7 +16,7 @@ RUN dotnet publish -c Release -o /out --no-restore \
     -p:UseAppHost=false -p:DebugType=none -p:DebugSymbols=false
 
 # ---------- Etapa 2: runtime chiseled ----------
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-jammy-chiseled
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-noble-chiseled
 WORKDIR /app
 COPY --from=build /out ./
 
