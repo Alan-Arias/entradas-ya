@@ -16,7 +16,8 @@ RUN dotnet publish -c Release -o /out --no-restore \
     -p:UseAppHost=false -p:DebugType=none -p:DebugSymbols=false
 
 # ---------- Etapa 2: runtime chiseled ----------
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-noble-chiseled
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-noble
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /out ./
 
